@@ -3,7 +3,7 @@ async function runCode() {
   const code = document.getElementById("code").value;
   const outputBox = document.getElementById("output");
 
-  outputBox.textContent = "⏳ Running...";
+  outputBox.textContent = "Running...";
 
   try {
     const res = await fetch("/run", {
@@ -17,12 +17,12 @@ async function runCode() {
     const data = await res.json();
 
     if (data.error && data.error.length > 0) {
-      outputBox.textContent = "❌ ERROR:\n" + data.error;
+      outputBox.textContent = "ERROR:\n" + data.error;
     } else {
-      outputBox.textContent = "✅ OUTPUT:\n" + data.output;
+      outputBox.textContent = "OUTPUT:\n" + data.output;
     }
 
   } catch (err) {
-    outputBox.textContent = "❌ Failed to connect backend.";
+    outputBox.textContent = "Failed to connect backend.";
   }
 }

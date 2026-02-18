@@ -18,7 +18,7 @@ def run_python(code):
             )
             return result.stdout, result.stderr
         except subprocess.TimeoutExpired:
-            return "", "❌ Time Limit Exceeded (3 seconds)"
+            return "", "Time Limit Exceeded (3 seconds)"
 
 
 def run_c(code):
@@ -31,7 +31,7 @@ def run_c(code):
 
         try:
             compile_result = subprocess.run(
-                ["gcc", c_file, "-o", exe_file],
+                ["clang", c_file, "-o", exe_file],
                 capture_output=True,
                 text=True,
                 timeout=3
@@ -49,7 +49,7 @@ def run_c(code):
             return run_result.stdout, run_result.stderr
 
         except subprocess.TimeoutExpired:
-            return "", "❌ Time Limit Exceeded (3 seconds)"
+            return "", "Time Limit Exceeded (3 seconds)"
 
 
 def run_java(code):
@@ -79,4 +79,4 @@ def run_java(code):
             return run_result.stdout, run_result.stderr
 
         except subprocess.TimeoutExpired:
-            return "", "❌ Time Limit Exceeded (3 seconds)"
+            return "", "Time Limit Exceeded (3 seconds)"
